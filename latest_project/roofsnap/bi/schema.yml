@@ -1,0 +1,9 @@
+version: 2
+
+models:
+  - name: roofsnap_aggregate_partner_opps
+    description: "Translated from Redshift to Databricks SQL"
+  - name: roofsnap_aggregate_product
+    description: "Translated from Redshift to Databricks SQL"
+  - name: roofsnap_aggregate_opps
+    description: "Translated from Redshift to Databricks SQL"

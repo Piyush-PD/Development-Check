@@ -1,0 +1,9 @@
+version: 2
+
+models:
+  - name: roofsnap_sfdc_leads_attribution
+    description: "Translated from Redshift to Databricks SQL"
+  - name: roofsnap_sfdc_opps_attribution
+    description: "Translated from Redshift to Databricks SQL"
+  - name: roofsnap_sfdc_accounts_attribution
+    description: "Translated from Redshift to Databricks SQL"

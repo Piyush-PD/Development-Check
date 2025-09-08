@@ -1,0 +1,65 @@
+
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <title>Utility Modules Overview</title>
+            <style>
+                body { font-family: Arial, sans-serif; margin: 20px; background: #f5f5f5; }
+                .container { max-width: 1200px; margin: 0 auto; }
+                .utility-card { background: white; margin: 20px 0; padding: 25px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+                .utility-header { display: flex; align-items: center; margin-bottom: 15px; }
+                .category-badge { padding: 5px 15px; border-radius: 20px; color: white; font-weight: bold; margin-right: 15px; }
+                .llm-category { background: #3da4ed; }
+                .platform-category { background: #28a745; }
+                .pdf-category { background: #dc3545; }
+                .api-category { background: #6f42c1; }
+                .utility-title { font-size: 24px; font-weight: bold; color: #333; }
+                .utility-description { color: #666; margin-bottom: 20px; line-height: 1.6; }
+                .functions-list { background: #f8f9fa; padding: 15px; border-radius: 6px; }
+                .function-item { background: white; padding: 8px 12px; margin: 5px 0; border-radius: 4px; border-left: 3px solid #3da4ed; }
+            </style>
+        </head>
+        <body>
+            <div class="container">
+                <h1 style="text-align: center; color: #333; margin-bottom: 30px;">Utility Modules Overview</h1>
+        
+                <div class="utility-card">
+                    <div class="utility-header">
+                        <div class="category-badge llm-category">LLM</div>
+                        <div class="utility-title">LLM Prompts Utility</div>
+                    </div>
+                    <div class="utility-description">Comprehensive, context-aware prompts for LLM to perform accurate translations between different database platforms. Provides platform-specific prompt builders and translation guidance</div>
+                    <div class="functions-list">
+                        <h4>Available Functions:</h4>
+            <div class="function-item">get_translation_prompt_builder</div><div class="function-item">LLMPromptBuilder</div><div class="function-item">get_sql_translation_prompt</div><div class="function-item">get_model_analysis_prompt</div><div class="function-item">get_macro_resolution_prompt</div><div class="function-item">get_schema_validation_prompt</div><div class="function-item">get_optimization_prompt</div>
+                    </div>
+                </div>
+            
+                <div class="utility-card">
+                    <div class="utility-header">
+                        <div class="category-badge platform-category">PLATFORM</div>
+                        <div class="utility-title">Platform Configuration Utility</div>
+                    </div>
+                    <div class="utility-description">Platform-specific configurations including data type mappings, function translations, SQL syntax differences, and platform-specific features and limitations</div>
+                    <div class="functions-list">
+                        <h4>Available Functions:</h4>
+            <div class="function-item">get_platform_config</div><div class="function-item">get_translation_mapping</div><div class="function-item">PlatformConfig</div><div class="function-item">RedshiftConfig</div><div class="function-item">DatabricksConfig</div><div class="function-item">SnowflakeConfig</div><div class="function-item">BigQueryConfig</div><div class="function-item">PostgresConfig</div><div class="function-item">MySQLConfig</div><div class="function-item">SQLServerConfig</div>
+                    </div>
+                </div>
+            
+                <div class="utility-card">
+                    <div class="utility-header">
+                        <div class="category-badge pdf-category">PDF</div>
+                        <div class="utility-title">PDF Ingest Utility</div>
+                    </div>
+                    <div class="utility-description">PDF text extraction using Unstructured library for ingesting external DBT context and documentation</div>
+                    <div class="functions-list">
+                        <h4>Available Functions:</h4>
+            <div class="function-item">extract_pdf_text</div>
+                    </div>
+                </div>
+            
+            </div>
+        </body>
+        </html>
+        

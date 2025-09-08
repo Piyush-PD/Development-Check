@@ -1,0 +1,353 @@
+{
+  "project": {
+    "name": "Universal DBT Project Translator",
+    "description": "A sophisticated system for translating DBT projects between different database platforms",
+    "version": "1.0.0",
+    "generated_at": "2025-09-02 15:13:39"
+  },
+  "agents": {
+    "orchestrator": {
+      "display_name": "Orchestrator Agent",
+      "description": "Central coordinator that manages all other agents, provides intelligent task distribution, LLM-powered decision making, and comprehensive workflow management",
+      "file_path": "agents/orchestrator.py",
+      "uses_llm": true,
+      "capabilities": [
+        "task_planning",
+        "agent_coordination",
+        "workflow_management",
+        "error_handling",
+        "performance_monitoring"
+      ],
+      "dependencies": [
+        "langchain_openai",
+        "utils.llm_prompts"
+      ],
+      "category": "core"
+    },
+    "code_crawler": {
+      "display_name": "Code Crawler Agent",
+      "description": "Repository cloning, project structure analysis, and file discovery. Scans DBT projects to identify models, macros, tests, and other components",
+      "file_path": "agents/code_crawler.py",
+      "uses_llm": false,
+      "capabilities": [
+        "repository_cloning",
+        "project_structure_analysis",
+        "file_discovery",
+        "dbt_project_scanning"
+      ],
+      "dependencies": [
+        "git",
+        "os",
+        "tempfile"
+      ],
+      "category": "analysis"
+    },
+    "artifact_parser": {
+      "display_name": "Artifact Parser Agent",
+      "description": "DBT artifact parsing, dependency mapping, and manifest analysis. Processes manifest.json and catalog.json files to understand model dependencies",
+      "file_path": "agents/artifact_parser.py",
+      "uses_llm": false,
+      "capabilities": [
+        "dbt_artifact_parsing",
+        "dependency_mapping",
+        "manifest_analysis",
+        "processing_queue_creation"
+      ],
+      "dependencies": [
+        "json",
+        "os"
+      ],
+      "category": "analysis"
+    },
+    "sql_analyzer": {
+      "display_name": "SQL Analyzer Agent",
+      "description": "SQL parsing, business logic analysis, and structure extraction. Uses LLM to understand business logic and identify platform-specific elements",
+      "file_path": "agents/sql_analyzer.py",
+      "uses_llm": true,
+      "capabilities": [
+        "sql_parsing",
+        "business_logic_analysis",
+        "structure_extraction",
+        "llm_enhanced_analysis"
+      ],
+      "dependencies": [
+        "sqlparse",
+        "utils.llm_prompts",
+        "langchain_openai"
+      ],
+      "category": "analysis"
+    },
+    "macro_resolver": {
+      "display_name": "Macro Resolver Agent",
+      "description": "Jinja templating, macro resolution, and variable substitution. Resolves ref() and source() calls, processes Jinja macros",
+      "file_path": "agents/macro_resolver.py",
+      "uses_llm": true,
+      "capabilities": [
+        "jinja_templating",
+        "macro_resolution",
+        "variable_substitution",
+        "ref_source_resolution"
+      ],
+      "dependencies": [
+        "re",
+        "utils.llm_prompts"
+      ],
+      "category": "translation"
+    },
+    "dialect_translator": {
+      "display_name": "Dialect Translator Agent",
+      "description": "SQL translation, platform conversion, and syntax adaptation. Core translation engine that converts SQL between different database platforms",
+      "file_path": "agents/dialect_translator.py",
+      "uses_llm": true,
+      "capabilities": [
+        "sql_translation",
+        "platform_conversion",
+        "syntax_adaptation",
+        "rule_based_fallback"
+      ],
+      "dependencies": [
+        "utils.llm_prompts",
+        "utils.platform_config",
+        "langchain_openai"
+      ],
+      "category": "translation"
+    },
+    "sql_linter": {
+      "display_name": "SQL Linter Agent",
+      "description": "SQL validation, syntax checking, and best practice enforcement. Validates translated SQL for correctness and platform compatibility",
+      "file_path": "agents/sql_linter.py",
+      "uses_llm": true,
+      "capabilities": [
+        "sql_validation",
+        "syntax_checking",
+        "best_practice_enforcement",
+        "error_detection"
+      ],
+      "dependencies": [
+        "utils.llm_prompts",
+        "langchain_openai"
+      ],
+      "category": "validation"
+    },
+    "model_optimizer": {
+      "display_name": "Model Optimizer Agent",
+      "description": "Performance optimization, platform-specific tuning, and query enhancement. Optimizes translated models for target platform performance",
+      "file_path": "agents/model_optimizer.py",
+      "uses_llm": true,
+      "capabilities": [
+        "performance_optimization",
+        "platform_specific_tuning",
+        "query_enhancement",
+        "dependency_optimization"
+      ],
+      "dependencies": [
+        "utils.llm_prompts",
+        "langchain_openai"
+      ],
+      "category": "optimization"
+    },
+    "model_generator": {
+      "display_name": "Model Generator Agent",
+      "description": "Project assembly, file generation, and structure creation. Assembles the final translated DBT project with proper structure and configurations",
+      "file_path": "agents/model_generator.py",
+      "uses_llm": true,
+      "capabilities": [
+        "project_assembly",
+        "file_generation",
+        "structure_creation",
+        "databricks_configuration"
+      ],
+      "dependencies": [
+        "os",
+        "shutil",
+        "re",
+        "utils.llm_prompts"
+      ],
+      "category": "generation"
+    },
+    "schema_validator": {
+      "display_name": "Schema Validator Agent",
+      "description": "Schema validation, constraint checking, and compatibility verification. Validates translated schemas and ensures platform compatibility",
+      "file_path": "agents/schema_validator.py",
+      "uses_llm": true,
+      "capabilities": [
+        "schema_validation",
+        "constraint_checking",
+        "compatibility_verification",
+        "data_type_validation"
+      ],
+      "dependencies": [
+        "utils.llm_prompts",
+        "langchain_openai"
+      ],
+      "category": "validation"
+    },
+    "lineage_visualizer": {
+      "display_name": "Lineage Visualizer Agent",
+      "description": "Lineage mapping, dependency visualization, and graph generation. Creates interactive visualizations of data lineage and model dependencies",
+      "file_path": "agents/lineage_visualizer.py",
+      "uses_llm": true,
+      "capabilities": [
+        "lineage_mapping",
+        "dependency_visualization",
+        "graph_generation",
+        "interactive_html"
+      ],
+      "dependencies": [
+        "networkx",
+        "pyvis",
+        "json"
+      ],
+      "category": "visualization"
+    },
+    "table_lineage_agent": {
+      "display_name": "Table Lineage Agent",
+      "description": "Table lineage analysis, source table detection, and dependency mapping. Analyzes source tables and generates comprehensive lineage reports",
+      "file_path": "agents/table_lineage_agent.py",
+      "uses_llm": true,
+      "capabilities": [
+        "table_lineage_analysis",
+        "source_table_detection",
+        "dependency_mapping",
+        "lineage_reporting"
+      ],
+      "dependencies": [
+        "utils.llm_prompts",
+        "langchain_openai"
+      ],
+      "category": "analysis"
+    },
+    "translation_tracker": {
+      "display_name": "Translation Tracker Agent",
+      "description": "Translation tracking, SQL comparison, and documentation generation. Tracks translation progress and generates comparison reports",
+      "file_path": "agents/translation_tracker.py",
+      "uses_llm": true,
+      "capabilities": [
+        "translation_tracking",
+        "sql_comparison",
+        "documentation_generation",
+        "progress_reporting"
+      ],
+      "dependencies": [
+        "utils.llm_prompts",
+        "langchain_openai"
+      ],
+      "category": "tracking"
+    }
+  },
+  "utilities": {
+    "llm_prompts": {
+      "display_name": "LLM Prompts Utility",
+      "description": "Comprehensive, context-aware prompts for LLM to perform accurate translations between different database platforms. Provides platform-specific prompt builders and translation guidance",
+      "file_path": "utils/llm_prompts.py",
+      "functions": [
+        "get_translation_prompt_builder",
+        "LLMPromptBuilder",
+        "get_sql_translation_prompt",
+        "get_model_analysis_prompt",
+        "get_macro_resolution_prompt",
+        "get_schema_validation_prompt",
+        "get_optimization_prompt"
+      ],
+      "category": "llm"
+    },
+    "platform_config": {
+      "display_name": "Platform Configuration Utility",
+      "description": "Platform-specific configurations including data type mappings, function translations, SQL syntax differences, and platform-specific features and limitations",
+      "file_path": "utils/platform_config.py",
+      "functions": [
+        "get_platform_config",
+        "get_translation_mapping",
+        "PlatformConfig",
+        "RedshiftConfig",
+        "DatabricksConfig",
+        "SnowflakeConfig",
+        "BigQueryConfig",
+        "PostgresConfig",
+        "MySQLConfig",
+        "SQLServerConfig"
+      ],
+      "category": "platform"
+    },
+    "pdf_ingest": {
+      "display_name": "PDF Ingest Utility",
+      "description": "PDF text extraction using Unstructured library for ingesting external DBT context and documentation",
+      "file_path": "utils/pdf_ingest.py",
+      "functions": [
+        "extract_pdf_text"
+      ],
+      "category": "pdf"
+    }
+  },
+  "workflow_phases": [
+    {
+      "name": "Project Analysis",
+      "description": "Initial project discovery and structure analysis",
+      "agents": [
+        "code_crawler",
+        "artifact_parser"
+      ],
+      "order": 1
+    },
+    {
+      "name": "Model Processing",
+      "description": "Per-model analysis and processing",
+      "agents": [
+        "sql_analyzer",
+        "macro_resolver",
+        "dialect_translator",
+        "sql_linter",
+        "model_optimizer"
+      ],
+      "order": 2
+    },
+    {
+      "name": "Project Assembly",
+      "description": "Final project generation and validation",
+      "agents": [
+        "model_generator",
+        "schema_validator"
+      ],
+      "order": 3
+    },
+    {
+      "name": "Visualization & Tracking",
+      "description": "Lineage visualization and translation tracking",
+      "agents": [
+        "lineage_visualizer",
+        "table_lineage_agent",
+        "translation_tracker"
+      ],
+      "order": 4
+    }
+  ],
+  "llm_usage": {
+    "llm_agents": [
+      "orchestrator",
+      "sql_analyzer",
+      "macro_resolver",
+      "dialect_translator",
+      "sql_linter",
+      "model_optimizer",
+      "model_generator",
+      "schema_validator",
+      "lineage_visualizer",
+      "table_lineage_agent",
+      "translation_tracker"
+    ],
+    "non_llm_agents": [
+      "code_crawler",
+      "artifact_parser"
+    ],
+    "total_llm_agents": 11,
+    "total_non_llm_agents": 2
+  },
+  "statistics": {
+    "total_agents": 13,
+    "llm_agents": 11,
+    "utility_agents": 2,
+    "total_utilities": 3,
+    "workflow_phases": 4,
+    "supported_platforms": 7
+  }
+}

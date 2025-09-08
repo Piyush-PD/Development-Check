@@ -1,0 +1,169 @@
+
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <title>Workflow Phases</title>
+            <style>
+                body { font-family: Arial, sans-serif; margin: 20px; background: #f5f5f5; }
+                .timeline { max-width: 1200px; margin: 0 auto; }
+                .phase { background: white; margin: 20px 0; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+                .phase-header { display: flex; align-items: center; margin-bottom: 15px; }
+                .phase-number { background: #3da4ed; color: white; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-right: 15px; }
+                .phase-title { font-size: 24px; font-weight: bold; color: #333; }
+                .phase-description { color: #666; margin-bottom: 15px; }
+                .agents-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; }
+                .agent-card { background: #f8f9fa; padding: 15px; border-radius: 6px; border-left: 4px solid #3da4ed; }
+                .agent-name { font-weight: bold; color: #333; margin-bottom: 5px; }
+                .agent-description { color: #666; font-size: 14px; }
+                .llm-badge { background: #3da4ed; color: white; padding: 2px 8px; border-radius: 12px; font-size: 12px; margin-left: 10px; }
+                .utility-badge { background: #ed8b3d; color: white; padding: 2px 8px; border-radius: 12px; font-size: 12px; margin-left: 10px; }
+            </style>
+        </head>
+        <body>
+            <div class="timeline">
+                <h1 style="text-align: center; color: #333; margin-bottom: 30px;">DBT Translation Workflow Phases</h1>
+        
+                <div class="phase">
+                    <div class="phase-header">
+                        <div class="phase-number">1</div>
+                        <div class="phase-title">Project Analysis</div>
+                    </div>
+                    <div class="phase-description">Initial project discovery and structure analysis</div>
+                    <div class="agents-grid">
+            
+                        <div class="agent-card">
+                            <div class="agent-name">
+                                Code Crawler Agent
+                                <span class="utility-badge">Utility</span>
+                            </div>
+                            <div class="agent-description">Repository cloning, project structure analysis, and file discovery. Scans DBT projects to identify models, macros, tests, and other components</div>
+                        </div>
+                    
+                        <div class="agent-card">
+                            <div class="agent-name">
+                                Artifact Parser Agent
+                                <span class="utility-badge">Utility</span>
+                            </div>
+                            <div class="agent-description">DBT artifact parsing, dependency mapping, and manifest analysis. Processes manifest.json and catalog.json files to understand model dependencies</div>
+                        </div>
+                    
+                    </div>
+                </div>
+            
+                <div class="phase">
+                    <div class="phase-header">
+                        <div class="phase-number">2</div>
+                        <div class="phase-title">Model Processing</div>
+                    </div>
+                    <div class="phase-description">Per-model analysis and processing</div>
+                    <div class="agents-grid">
+            
+                        <div class="agent-card">
+                            <div class="agent-name">
+                                SQL Analyzer Agent
+                                <span class="llm-badge">LLM</span>
+                            </div>
+                            <div class="agent-description">SQL parsing, business logic analysis, and structure extraction. Uses LLM to understand business logic and identify platform-specific elements</div>
+                        </div>
+                    
+                        <div class="agent-card">
+                            <div class="agent-name">
+                                Macro Resolver Agent
+                                <span class="llm-badge">LLM</span>
+                            </div>
+                            <div class="agent-description">Jinja templating, macro resolution, and variable substitution. Resolves ref() and source() calls, processes Jinja macros</div>
+                        </div>
+                    
+                        <div class="agent-card">
+                            <div class="agent-name">
+                                Dialect Translator Agent
+                                <span class="llm-badge">LLM</span>
+                            </div>
+                            <div class="agent-description">SQL translation, platform conversion, and syntax adaptation. Core translation engine that converts SQL between different database platforms</div>
+                        </div>
+                    
+                        <div class="agent-card">
+                            <div class="agent-name">
+                                SQL Linter Agent
+                                <span class="llm-badge">LLM</span>
+                            </div>
+                            <div class="agent-description">SQL validation, syntax checking, and best practice enforcement. Validates translated SQL for correctness and platform compatibility</div>
+                        </div>
+                    
+                        <div class="agent-card">
+                            <div class="agent-name">
+                                Model Optimizer Agent
+                                <span class="llm-badge">LLM</span>
+                            </div>
+                            <div class="agent-description">Performance optimization, platform-specific tuning, and query enhancement. Optimizes translated models for target platform performance</div>
+                        </div>
+                    
+                    </div>
+                </div>
+            
+                <div class="phase">
+                    <div class="phase-header">
+                        <div class="phase-number">3</div>
+                        <div class="phase-title">Project Assembly</div>
+                    </div>
+                    <div class="phase-description">Final project generation and validation</div>
+                    <div class="agents-grid">
+            
+                        <div class="agent-card">
+                            <div class="agent-name">
+                                Model Generator Agent
+                                <span class="llm-badge">LLM</span>
+                            </div>
+                            <div class="agent-description">Project assembly, file generation, and structure creation. Assembles the final translated DBT project with proper structure and configurations</div>
+                        </div>
+                    
+                        <div class="agent-card">
+                            <div class="agent-name">
+                                Schema Validator Agent
+                                <span class="llm-badge">LLM</span>
+                            </div>
+                            <div class="agent-description">Schema validation, constraint checking, and compatibility verification. Validates translated schemas and ensures platform compatibility</div>
+                        </div>
+                    
+                    </div>
+                </div>
+            
+                <div class="phase">
+                    <div class="phase-header">
+                        <div class="phase-number">4</div>
+                        <div class="phase-title">Visualization & Tracking</div>
+                    </div>
+                    <div class="phase-description">Lineage visualization and translation tracking</div>
+                    <div class="agents-grid">
+            
+                        <div class="agent-card">
+                            <div class="agent-name">
+                                Lineage Visualizer Agent
+                                <span class="llm-badge">LLM</span>
+                            </div>
+                            <div class="agent-description">Lineage mapping, dependency visualization, and graph generation. Creates interactive visualizations of data lineage and model dependencies</div>
+                        </div>
+                    
+                        <div class="agent-card">
+                            <div class="agent-name">
+                                Table Lineage Agent
+                                <span class="llm-badge">LLM</span>
+                            </div>
+                            <div class="agent-description">Table lineage analysis, source table detection, and dependency mapping. Analyzes source tables and generates comprehensive lineage reports</div>
+                        </div>
+                    
+                        <div class="agent-card">
+                            <div class="agent-name">
+                                Translation Tracker Agent
+                                <span class="llm-badge">LLM</span>
+                            </div>
+                            <div class="agent-description">Translation tracking, SQL comparison, and documentation generation. Tracks translation progress and generates comparison reports</div>
+                        </div>
+                    
+                    </div>
+                </div>
+            
+            </div>
+        </body>
+        </html>
+        

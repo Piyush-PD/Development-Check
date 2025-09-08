@@ -1,0 +1,9 @@
+[profiles]
+
+[profiles.sample_databricks_project]
+target: sample_databricks_project
+
+[profiles.sample_databricks_project.connections]
+databricks_warehouse: "your_warehouse_name"
+databricks_catalog: "your_catalog_name"
+databricks_schema: "your_schema_name"

@@ -1,0 +1,55 @@
+name: 'sample-databricks-dbt'
+version: '1.0.0'
+config-version: 2
+
+profile: 'sample_databricks_project'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  sample_databricks_project:
+    # Databricks-specific configurations
+    +materialized: table
+    +file_format: delta
+    +partition_by: []
+    +liquid_clustering_by: []
+    
+    # Model-specific overrides
+    staging:
+      +materialized: view
+      +file_format: delta
+    
+    marts:
+      +materialized: table
+      +file_format: delta
+      +liquid_clustering_by: ["customer_id"]
+    
+    core:
+      +materialized: incremental
+      +file_format: delta
+      +liquid_clustering_by: ["customer_id"]
+
+vars:
+  # Databricks-specific variables
+  databricks_warehouse: "your_warehouse_name"
+  databricks_catalog: "your_catalog_name"
+  databricks_schema: "your_schema_name"
+
+seeds:
+  sample_databricks_project:
+    +file_format: delta
+    +liquid_clustering_by: ["id"]
+
+snapshots:
+  sample_databricks_project:
+    +file_format: delta
+    +liquid_clustering_by: ["id"]

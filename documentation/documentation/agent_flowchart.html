@@ -1,0 +1,121 @@
+
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <title>Agent Flowchart - Mermaid</title>
+            <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+            <style>
+                body { font-family: Arial, sans-serif; margin: 20px; background: #f5f5f5; }
+                .container { max-width: 1400px; margin: 0 auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+                .mermaid { text-align: center; }
+                .legend { display: flex; justify-content: center; gap: 30px; margin: 20px 0; }
+                .legend-item { display: flex; align-items: center; gap: 10px; }
+                .legend-color { width: 20px; height: 20px; border-radius: 4px; }
+                .llm-color { background: #3da4ed; }
+                .utility-color { background: #ed8b3d; }
+                .orchestrator-color { background: #667eea; }
+            </style>
+        </head>
+        <body>
+            <div class="container">
+                <h1 style="text-align: center; color: #333; margin-bottom: 30px;">Agent Architecture & Workflow</h1>
+                
+                <div class="legend">
+                    <div class="legend-item">
+                        <div class="legend-color orchestrator-color"></div>
+                        <span>Orchestrator (Central Coordinator)</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color llm-color"></div>
+                        <span>LLM-Powered Agents</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color utility-color"></div>
+                        <span>Utility Agents</span>
+                    </div>
+                </div>
+                
+                <div class="mermaid">
+        graph TD
+            %% Orchestrator - Central Hub
+            ORCH["🎭 Orchestrator Agent<br/>Central Coordinator<br/>LLM-Powered"]
+            
+            %% Phase 1: Project Analysis
+            subgraph PHASE1 ["📊 Phase 1: Project Analysis"]
+                CC["🔍 Code Crawler<br/>Repository Analysis<br/>Utility Agent"]
+                AP["📋 Artifact Parser<br/>Dependency Mapping<br/>Utility Agent"]
+            end
+            
+            %% Phase 2: Model Processing
+            subgraph PHASE2 ["⚙️ Phase 2: Model Processing"]
+                SA["🧠 SQL Analyzer<br/>Business Logic Analysis<br/>LLM-Powered"]
+                MR["🔧 Macro Resolver<br/>Jinja Templating<br/>LLM-Powered"]
+                DT["🔄 Dialect Translator<br/>SQL Translation<br/>LLM-Powered"]
+                SL["✅ SQL Linter<br/>Validation & Checking<br/>LLM-Powered"]
+                MO["⚡ Model Optimizer<br/>Performance Tuning<br/>LLM-Powered"]
+            end
+            
+            %% Phase 3: Project Assembly
+            subgraph PHASE3 ["🏗️ Phase 3: Project Assembly"]
+                MG["📝 Model Generator<br/>File Generation<br/>LLM-Powered"]
+                SV["🛡️ Schema Validator<br/>Compatibility Check<br/>LLM-Powered"]
+            end
+            
+            %% Phase 4: Visualization & Tracking
+            subgraph PHASE4 ["📈 Phase 4: Visualization & Tracking"]
+                LV["🎨 Lineage Visualizer<br/>Dependency Graphs<br/>LLM-Powered"]
+                TLA["🔗 Table Lineage Agent<br/>Source Analysis<br/>LLM-Powered"]
+                TT["📊 Translation Tracker<br/>Progress Monitoring<br/>LLM-Powered"]
+            end
+            
+            %% Orchestrator connections to all phases
+            ORCH --> PHASE1
+            ORCH --> PHASE2
+            ORCH --> PHASE3
+            ORCH --> PHASE4
+            
+            %% Phase 1 flow
+            CC --> AP
+            
+            %% Phase 2 flow (parallel processing)
+            AP --> SA
+            SA --> MR
+            MR --> DT
+            DT --> SL
+            SL --> MO
+            
+            %% Phase 3 flow
+            MO --> MG
+            MG --> SV
+            
+            %% Phase 4 flow
+            SV --> LV
+            LV --> TLA
+            TLA --> TT
+            
+            %% Styling
+            classDef orchestrator fill:#667eea,stroke:#333,stroke-width:3px,color:#fff
+            classDef llmAgent fill:#3da4ed,stroke:#333,stroke-width:2px,color:#fff
+            classDef utilityAgent fill:#ed8b3d,stroke:#333,stroke-width:2px,color:#fff
+            classDef phaseBox fill:#f8f9fa,stroke:#dee2e6,stroke-width:2px,color:#333
+            
+            class ORCH orchestrator
+            class SA,MR,DT,SL,MO,MG,SV,LV,TLA,TT llmAgent
+            class CC,AP utilityAgent
+            class PHASE1,PHASE2,PHASE3,PHASE4 phaseBox
+                </div>
+            </div>
+            
+            <script>
+                mermaid.initialize({ 
+                    startOnLoad: true,
+                    theme: 'default',
+                    flowchart: {
+                        useMaxWidth: true,
+                        htmlLabels: true
+                    }
+                });
+            </script>
+        </body>
+        </html>
+        

@@ -1,0 +1,64 @@
+
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <title>LLM Usage Across Agents</title>
+            <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+            <style>
+                body { font-family: Arial, sans-serif; margin: 20px; }
+                .chart-container { width: 80%; margin: 0 auto; }
+                .stats { display: flex; justify-content: space-around; margin: 20px 0; }
+                .stat-box { background: #f0f0f0; padding: 20px; border-radius: 8px; text-align: center; }
+            </style>
+        </head>
+        <body>
+            <h1>LLM Usage Analysis</h1>
+            
+            <div class="stats">
+                <div class="stat-box">
+                    <h3>Total Agents</h3>
+                    <p style="font-size: 24px; font-weight: bold;">13</p>
+                </div>
+                <div class="stat-box">
+                    <h3>LLM-Powered Agents</h3>
+                    <p style="font-size: 24px; font-weight: bold; color: #3da4ed;">11</p>
+                </div>
+                <div class="stat-box">
+                    <h3>Utility Agents</h3>
+                    <p style="font-size: 24px; font-weight: bold; color: #ed8b3d;">2</p>
+                </div>
+            </div>
+            
+            <div class="chart-container">
+                <canvas id="llmChart"></canvas>
+            </div>
+            
+            <script>
+                const ctx = document.getElementById('llmChart').getContext('2d');
+                new Chart(ctx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['LLM-Powered Agents', 'Utility Agents'],
+                        datasets: [{
+                            data: [11, 2],
+                            backgroundColor: ['#3da4ed', '#ed8b3d'],
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                position: 'bottom'
+                            },
+                            title: {
+                                display: true,
+                                text: 'Agent Distribution by LLM Usage'
+                            }
+                        }
+                    }
+                });
+            </script>
+        </body>
+        </html>
+        

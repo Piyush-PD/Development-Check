@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: roofsnap_sfdc_360_opportunities
+    description: "Translated from Redshift to Databricks SQL"
+  - name: roofsnap_sfdc_360_partner_leads
+    description: "Translated from Redshift to Databricks SQL"
+  - name: roofsnap_sfdc_360_accounts
+    description: "Translated from Redshift to Databricks SQL"
+  - name: roofsnap_sfdc_360_partner_active_accounts
+    description: "Translated from Redshift to Databricks SQL"
+  - name: roofsnap_sfdc_360_leads
+    description: "Translated from Redshift to Databricks SQL"
+  - name: roofsnap_sfdc_360_partner_opps
+    description: "Translated from Redshift to Databricks SQL"

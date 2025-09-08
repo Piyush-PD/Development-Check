@@ -1,0 +1,60 @@
+apiVersion: apps/v1 
+kind: Deployment
+metadata:
+  name: ${APP_NAME}
+  namespace: ${NAMESPACE}
+spec:
+  replicas: 1 
+  selector:
+    matchLabels:
+      app: ${APP_NAME}
+  template:
+    metadata:
+      labels:
+        app: ${APP_NAME}
+    spec:
+      containers:
+      - name: ${APP_NAME}
+        image: ${IMAGE_NAME}
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 8000 
+        resources:
+          requests:
+            cpu: "250m"
+            memory: "512Mi"
+          limits:
+            cpu: "500m"
+            memory: "1Gi"
+        env:  
+          - name: OPENAI_API_KEY
+            valueFrom:
+              secretKeyRef:
+                name: env-agentix-data-migration
+                key: OPENAI_API_KEY
+          - name: AZURE_OPENAI_API_KEY
+            valueFrom:
+              secretKeyRef:
+                name: env-agentix-data-migration
+                key: AZURE_OPENAI_API_KEY
+          - name: AZURE_OPENAI_ENDPOINT
+            valueFrom:
+              secretKeyRef:
+                name: env-agentix-data-migration
+                key: AZURE_OPENAI_ENDPOINT
+          - name: AZURE_OPENAI_API_VERSION
+            valueFrom:
+              secretKeyRef:
+                name: env-xchat
+                key: AZURE_OPENAI_API_VERSION
+          - name: AZURE_DEPLOYMENT_NAME
+            valueFrom:
+              secretKeyRef:
+                name: env-agentix-data-migration
+                key: AZURE_DEPLOYMENT_NAME
+          - name: DATABRICKS_TOKEN
+            valueFrom:
+              secretKeyRef:
+                name: env-agentix-data-migration
+                key: DATABRICKS_TOKEN
+        
